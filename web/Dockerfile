@@ -57,7 +57,7 @@ ARG TARGETARCH
 RUN GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -mod=readonly -trimpath -ldflags="-s -w" -o /out/caddy github.com/caddyserver/caddy/v2/cmd/caddy
 
 # Minimal Alpine runtime excludes curl/libbrotli and all Go build tooling.
-FROM docker.io/library/alpine:3.24@sha256:be2656061b536c1883c4034790e21d0a09c5aaaf51968b89368a3c0371ea2c9a
+FROM docker.io/library/alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 ENV XDG_CONFIG_HOME=/config XDG_DATA_HOME=/data
 COPY --from=caddy-build /out/caddy /usr/bin/caddy
 COPY --from=web-build /app/build /srv
